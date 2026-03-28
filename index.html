@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой список дел</title>
+    <style>
+        /* ========== CSS — ОДЕЖДА ========== */
+        body {
+            background: #0a0a0f;
+            color: #e0e0e8;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: #12121a;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #2a2a3a;
+        }
+        input, button {
+            padding: 10px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+        }
+        input {
+            width: 70%;
+            background: #1e1e2a;
+            color: #e0e0e8;
+        }
+        button {
+            width: 25%;
+            background: #e94560;
+            color: white;
+            cursor: pointer;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+        li {
+            background: #1a1a25;
+            margin: 8px 0;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .done {
+            text-decoration: line-through;
+            color: #8888a0;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== HTML — СКЕЛЕТ ========== -->
+<div class="container">
+    <h2>Мои дела</h2>
+    <input type="text" id="taskInput" placeholder="Напиши дело...">
+    <button id="addButton">Добавить</button>
+    <ul id="taskList"></ul>
+</div>
+
+<script>
+    // ========== JAVASCRIPT — МОЗГИ ==========
+    // 1. Находим элементы
+    const input = document.getElementById('taskInput');
+    const addBtn = document.getElementById('addButton');
+    const list = document.getElementById('taskList');
+
+    // 2. Функция добавления дела
+    function addTask() {
+        const text = input.value.trim();
+        if (text === "") return;
+
+        const li = document.createElement('li');
+        li.textContent = text;
+        li.onclick = function() {
+            li.classList.toggle('done');
+        };
+        list.appendChild(li);
+        input.value = "";
+    }
+
+    // 3. Событие на кнопку
+    addBtn.onclick = addTask;
+
+    // 4. Событие на Enter в поле ввода
+    input.addEventListener('keypress', function(event) {
+        if (event.key === 'Enter') {
+            addTask();
+        }
+    });
+</script>
+
+</body>
+</html>
